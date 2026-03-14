@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday My Love 💕</title>
+    <style>
+        /* CSS Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(-45deg, #ff9a9e, #fecfef, #fecfef, #fad0c4);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: #333;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating Hearts Background */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: rgba(255, 105, 180, 0.8);
+            animation: float 8s linear infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 80px 0;
+            animation: fadeInUp 2s ease-out;
+        }
+
+        .main-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(4rem, 12vw, 8rem);
+            background: linear-gradient(45deg, #ff6b9d, #c44569, #ff6b9d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            text-shadow: 0 10px 30px rgba(255, 107, 157, 0.5);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 20px #ff6b9d); }
+            to { filter: drop-shadow(0 0 30px #ff6b9d); }
+        }
+
+        .date {
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 30px;
+            animation: fadeInUp 2s ease-out 0.5s both;
+        }
+
+        /* Sections */
+        .section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 40px;
+            margin: 40px 0;
+            box-shadow: 0 20px 60px rgba(255, 107, 157, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: slideInUp 1s ease-out forwards;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .section:nth-child(3) { animation-delay: 0.2s; }
+        .section:nth-child(4) { animation-delay: 0.4s; }
+        .section:nth-child(5) { animation-delay: 0.6s; }
+        .section:nth-child(6) { animation-delay: 0.8s; }
+
+        @keyframes slideInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Birthday Message */
+        .birthday-message {
+            text-align: center;
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .birthday-message h3 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            color: #ff6b9d;
+            margin-bottom: 20px;
+        }
+
+        /* Flirty Message */
+        .flirty-section {
+            text-align: center;
+            position: relative;
+        }
+
+        .flirty-text {
+            font-size: 1.2rem;
+            line-height: 1.7;
+            color: #666;
+            font-style: italic;
+            position: relative;
+            padding: 0 50px;
+        }
+
+        .flirty-text::before,
+        .flirty-text::after {
+            content: '💖';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2rem;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        .flirty-text::before { left: 20px; }
+        .flirty-text::after { right: 20px; }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: translateY(-50%) scale(1); }
+            50% { transform: translateY(-50%) scale(1.2); }
+        }
+
+        /* Hindi Song Section */
+        .hindi-section {
+            background: linear-gradient(135deg, #ff9a8b, #fecfef);
+            text-align: center;
+            padding: 30px;
+            border-radius: 20px;
+        }
+
+        .hindi-lines {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            color: #fff;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hindi-translation {
+            font-size: 1.1rem;
+            color: rgba(255,255,255,0.9);
+            font-style: italic;
+        }
+
+        /* Photo Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .photo-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .photo-item:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(255, 107, 157, 0.4);
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .photo-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Surprise Button */
+        .surprise-section {
+            text-align: center;
+        }
+
+        .surprise-btn {
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .surprise-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 107, 157, 0.6);
+        }
+
+        .surprise-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .surprise-message {
+            margin-top: 30px;
+            padding: 30px;
+            background: linear-gradient(135deg, #ffecd2, #fcb69f);
+            border-radius: 20px;
+            font-size: 1.4rem;
+            color: #d63384;
+            font-weight: 600;
+            transform: scale(0);
+            opacity: 0;
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .surprise-message.show {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container { padding: 15px; }
+            .section { padding: 30px 20px; margin: 30px 0; }
+            .main-title { font-size: 4rem; }
+            .flirty-text { padding: 0 30px; font-size: 1.1rem; }
+            .flirty-text::before,
+            .flirty-text::after { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Hearts Background -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1 class="main-title">Happy Birthday My Love</h1>
+            <p class="date">April 2nd - The day my world became perfect 💕</p>
+        </section>
+
+        <!-- Birthday Message -->
+        <section class="section">
+            <div class="birthday-message">
+                <h3>My Dearest Love,</h3>
+                <p>Today we celebrate you - the most beautiful soul I've ever known. 
+                Your smile lights up my darkest days, your laughter is my favorite song, 
+                and your love is my greatest treasure. Another year of making my heart 
+                skip beats and my dreams come true. I love you more than words can say! 💖</p>
+            </div>
+        </section>
+
+        <!-- Flirty Message -->
+        <section class="section">
+            <div class="flirty-section">
+                <p class="flirty-text">
+                    You know what I love most about you? That little sparkle in your eyes 
+                    when you look at me. The way your touch sends shivers down my spine. 
+                    How every moment with you feels like the first time. You're my addiction, 
+                    my weakness, and my everything. Can't wait to kiss you tonight... 😘
+                </p>
+            </div>
+        </section>
+
+        <!-- Hindi Song -->
+        <section class="section">
+            <div class="hindi-section">
+                <div class="hindi-lines">
+                    तेरी अँखों के सिवा<br>
+                    दुनिया में रखा क्या है
+                </div>
+                <div class="hindi-translation">
+                    (Teri aankhon ke siwa, duniya mein rakha kya hai)<br>
+                    <small>"What do I have in this world, other than your eyes?"</small>
+                </div>
+            </div>
+        </section>
+
+        <!-- Photo Gallery -->
+        <section class="section">
+            <h2 style="text-align: center; color: #ff6b9d; margin-bottom: 30px; font-size: 2.2rem;">
+                Our Beautiful Memories 💕
+            </h2>
+            <div class="gallery">
+                <div class="photo-item">
+                    <img src="https://images.unsplash.com/photo-1516589178581-6cd7838edbc8?w=500&h=300&fit=crop" alt="Our love">
+                </div>
+                <div class="photo-item">
+                    <img src="https://images.unsplash.com/photo-1519930974680-e89e7f7a67af?w=500&h=300&fit=crop" alt="Together">
+                </div>
+                <div class="photo-item">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&h=300&fit=crop" alt="Memories">
+                </div>
+                <div class="photo-item">
+                    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=500&h=300&fit=crop" alt="Forever">
+                </div>
+                <div class="photo-item">
+                    <img src="https://images.unsplash.com/photo-1524504388940-b6b749e7148d?w=500&h=300&fit=crop" alt="You & Me">
+                </div>
+                <div class="photo-item">
+                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=500&h=300&fit=crop" alt="Always">
+                </div>
+            </div>
+        </section>
+
+        <!-- Surprise Section -->
+        <section class="section">
+            <div class="surprise-section">
+                <button class="surprise-btn" onclick="revealSurprise()">
+                    💝 Click for Your Special Surprise 💝
+                </button>
+                <div class="surprise-message" id="surpriseMessage">
+                    "You're not just my love, you're my LIFE. 
+                    Every beat of my heart says your name. 
+                    Happy Birthday to the woman who owns my soul forever! 
+                    I love you more than yesterday, less than tomorrow 💍❤️"
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Floating Hearts Animation
+        function createHeart() {
+            const heart = document.createElement('div');
+            const hearts = ['💖', '💕', '💗', '💝', '🌸'];
+            heart.className = 'heart';
+            heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 5) + 's';
+            heart.style.fontSize = (Math.random() * 10 + 15) + 'px';
+            
+            document.getElementById('heartsContainer').appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 8000);
+        }
+
+        // Create hearts continuously
+        setInterval(createHeart, 400);
+
+        // Surprise message reveal
+        function revealSurprise() {
+            const message = document.getElementById('surpriseMessage');
+            message.classList.add('show');
+            
+            // Create extra celebration hearts
+            for(let i = 0; i < 20; i++) {
+                setTimeout(() => createHeart(), i * 100);
+            }
+        }
+
+        // Gallery hover effects
+        document.querySelectorAll('.photo-item').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                // Add sparkle effect
+                const sparkle = document.createElement('div');
+                sparkle.innerHTML = '✨';
+                sparkle.style.position = 'absolute';
+                sparkle.style.top = '20px';
+                sparkle.style.right = '20px';
+                sparkle.style.fontSize = '24px';
+                sparkle.style.animation = 'sparkleAnim 1s ease-out forwards';
+                this.appendChild(sparkle);
+                
+                setTimeout(() => sparkle.remove(), 1000);
+            });
+        });
+
+        // Add sparkle animation to CSS dynamically
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes sparkleAnim {
+                0% { opacity: 0; transform: scale(0) rotate(0deg); }
+                50% { opacity: 1; transform: scale(1.5) rotate(180deg); }
+                100% { opacity: 0; transform: scale(0) rotate(360deg); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
